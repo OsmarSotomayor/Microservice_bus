@@ -1,0 +1,32 @@
+# Archivos de Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Carpetas de compilación
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Archivos de configuración local
+appsettings.Development.json
+
+# Archivos temporales
+*.tmp
+*.log
+*.pidb
+*.svclog
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# Cobertura de tests
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
