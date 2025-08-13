@@ -10,9 +10,17 @@ builder.Services.AddMassTransit(x =>
         cfg.Host("rabbitmq://localhost"); //donde encontrar rabbit server
 
         //configuramos las colas
-        cfg.ReceiveEndpoint("order-placed", e => //Se crea una cola llamada order-placed. MassTransit automáticamente la declara en RabbitMQ si no existe.
+        //creamos el binding entre el queue y el exchange
+        cfg.ReceiveEndpoint("shipping-order-queue", e => //Se crea una cola llamada order-placed. MassTransit automáticamente la declara en RabbitMQ si no existe.
         {
-            e.Consumer<OrderPlacedConsumers>(); //Se asocia esa cola con el consumidor OrderPlacedConsumers.
+            e.Consumer<OrderPlacedConsumers>();
+
+            //Agregamos la el bind al exchange 
+            e.Bind("order-placed-exchange",  x=>
+            {
+                x.RoutingKey = "order.shipping";
+                x.ExchangeType = "direct";
+            });
         });
     });
 });

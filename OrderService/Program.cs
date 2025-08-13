@@ -9,6 +9,10 @@ builder.Services.AddMassTransit((x) =>
     x.UsingRabbitMq((context, cfg) =>
     {
         cfg.Host("rabbitmq://localhost"); //donde encontrar rabbit server
+        //Esta lienea dice que este exchange recibira mensajes de este tipo
+        cfg.Message<OrderPlaced>(x => x.SetEntityName("order-placed-exchange"));
+        //Agregamos el tipo de exchange
+        cfg.Publish<OrderPlaced>(x => x.ExchangeType = "direct");
     });
 
 });
@@ -25,7 +29,11 @@ var app = builder.Build();
 app.MapPost("/orders", async (OrderRequest order, IBus bus) =>
 {
     var orderPlacedMessage = new OrderPlaced(order.orderId, order.quantuty);
-    await bus.Publish(orderPlacedMessage);
+
+    await bus.Publish(orderPlacedMessage, context =>
+    {
+        context.SetRoutingKey(order.quantuty > 10 ? "order.shipping" : "order.tracking");
+    });
 
     return Results.Created($"/orders/{order.orderId}", orderPlacedMessage);
 });
