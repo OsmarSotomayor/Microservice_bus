@@ -1,0 +1,52 @@
+using MassTransit;
+using SharedMessages.Message;
+using TrackingService.Consumers;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddMassTransit(x =>
+{
+    x.AddConsumer<OrderPlacedConsumers>();
+    x.UsingRabbitMq((context, cfg) =>
+    {
+        cfg.Host("localhost", "/", h =>
+        {
+            h.Username("guest");
+            h.Password("guest");
+        });
+        cfg.ReceiveEndpoint("tracking-order-placed", e =>
+        {
+            e.Consumer<OrderPlacedConsumers>(context);
+            e.Durable = true;
+            //Agregamos la el bind al exchange 
+            e.Bind("order-placed-exchange", x =>
+            {
+                x.RoutingKey = "order.tracking";
+                x.ExchangeType = "direct";
+            });
+        });
+    });
+});
+
+builder.Services.AddControllers();
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();

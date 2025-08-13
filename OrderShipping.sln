@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShippingService", "Shipping
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SharedMessages", "SharedMessages\SharedMessages.csproj", "{2375BD65-CFC3-43BB-BFE4-1ADF7F0A562E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrackingService", "TrackingService\TrackingService.csproj", "{5A0A1F31-4C8C-4DB6-830F-396DC2849880}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{2375BD65-CFC3-43BB-BFE4-1ADF7F0A562E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2375BD65-CFC3-43BB-BFE4-1ADF7F0A562E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2375BD65-CFC3-43BB-BFE4-1ADF7F0A562E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A0A1F31-4C8C-4DB6-830F-396DC2849880}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A0A1F31-4C8C-4DB6-830F-396DC2849880}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A0A1F31-4C8C-4DB6-830F-396DC2849880}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A0A1F31-4C8C-4DB6-830F-396DC2849880}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
